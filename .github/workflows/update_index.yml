@@ -16,8 +16,9 @@ permissions: {}
 jobs:
   build:
     runs-on: ubuntu-latest
+    # contents: write is required for the push step; PR runs skip commit/push via if.
     permissions:
-      contents: ${{ github.event_name == 'push' && 'write' || 'read' }}
+      contents: write
     strategy:
       matrix:
         ruby-version: ['2.7']
